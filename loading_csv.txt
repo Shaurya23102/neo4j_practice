@@ -1,0 +1,11 @@
+LOAD CSV WITH HEADERS FROM 'https://raw.githubusercontent.com/krishnaik06/graph-dataset/main/users_social.csv' AS row
+CREATE (:users {
+userID: toInteger(row.userId),
+name: row.name,
+age: toInteger(row.age),
+city: row.city
+})
+
+LOAD CSV WITH HEADERS FROM 'https://raw.githubusercontent.com/krishnaik06/graph-dataset/main/posts.csv' AS row
+MATCH (u:users {userID: toInteger(row.userId)})
+CREATE (u)-[:Posted]->(:Post {postId: toInteger(row.postId), content: row.content, timestamp: datetime(row.timestamp)})
