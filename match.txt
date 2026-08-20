@@ -1,1 +1,3 @@
-match (p:Post) RETURN p
+match (p:Post) RETURN p # to return all posts
+match(u:users{name:'John'})-[:FRIEND]-(f:users) RETURN f.name # to return all friends of john
+MATCH(u:users{name:'John'})-[:FRIEND]-(f:users)-[:Posted]-(p:Post) RETURN f.name,p.content # will return friend of john and thier posts
